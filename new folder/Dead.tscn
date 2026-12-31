@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dwxjn0k5fpnjg"]
+
+[ext_resource type="FontFile" uid="uid://bj73oq2m3kucy" path="res://new folder/Modak-Regular.ttf" id="1_font"]
+[ext_resource type="Script" uid="uid://c3beol8x1yxf5" path="res://new folder/dead.gd" id="2_dead"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.02, 0.035, 0.08, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.48, 0.16, 0.9)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_retry"]
+bg_color = Color(0.94, 0.4, 0.1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="DeadOverlay" type="Control" unique_id=1898753823]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_dead")
+
+[node name="Tint" type="ColorRect" parent="." unique_id=1627836720]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.06, 0.68)
+
+[node name="Panel" type="Panel" parent="." unique_id=657912046]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 300.0
+offset_right = 648.0
+offset_bottom = 900.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Title" type="Label" parent="Panel" unique_id=1670850158]
+layout_mode = 0
+offset_top = 58.0
+offset_right = 576.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 0.72, 0.3, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="Panel" unique_id=467801341]
+layout_mode = 0
+offset_top = 205.0
+offset_right = 576.0
+offset_bottom = 285.0
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 42
+text = "SCORE  0"
+horizontal_alignment = 1
+
+[node name="BestScore" type="Label" parent="Panel" unique_id=1024080109]
+layout_mode = 0
+offset_top = 285.0
+offset_right = 576.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(0.65, 0.78, 0.9, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 28
+text = "BEST  0"
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="Panel" unique_id=757125343]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 405.0
+offset_right = 486.0
+offset_bottom = 490.0
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_retry")
+text = "RETRY"
+
+[node name="Menu" type="Button" parent="Panel" unique_id=820923265]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 505.0
+offset_right = 486.0
+offset_bottom = 575.0
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 24
+text = "MAIN MENU"
+
+[connection signal="pressed" from="Panel/Retry" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/Menu" to="." method="_on_menu_pressed"]

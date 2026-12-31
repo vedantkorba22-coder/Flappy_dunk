@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bkggxiv50y2qx"]
+
+[ext_resource type="Script" uid="uid://cix0io251a35d" path="res://hoop_spawner.gd" id="1_uc67w"]
+[ext_resource type="PackedScene" uid="uid://bs0sqnf0pma5e" path="res://Hoop.tscn" id="2_gm52j"]
+
+[node name="hoop_spawner" type="Node2D" unique_id=2113198794]
+script = ExtResource("1_uc67w")
+hoop_scene = ExtResource("2_gm52j")
